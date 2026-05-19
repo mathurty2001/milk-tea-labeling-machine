@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>大作业3号 - 奶茶打包贴牌机构运动演示</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --shell: #777b7d;
+      --frame: #2e3033;
+      --belt: #111216;
+      --blue: #0757e8;
+      --green: #22b455;
+      --yellow: #ffd529;
+      --cyan: #18d9f5;
+      --red: #ee2722;
+      --orange: #ff7a1f;
+      --purple: #7e35d8;
+      --magenta: #e329c8;
+      --metal: #c8ced3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "SimSun", Arial, sans-serif;
+      background: #f4f6f8;
+      color: #1f2328;
+    }
+    .wrap {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+    header {
+      padding: 18px 26px 10px;
+      border-bottom: 1px solid #d7dde4;
+      background: #ffffff;
+    }
+    h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    .sub {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #58606b;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 18px;
+      padding: 18px 22px;
+    }
+    .stage {
+      position: relative;
+      min-height: 640px;
+      overflow: hidden;
+      border: 1px solid #cfd6df;
+      background: linear-gradient(#ffffff, #eef2f6);
+    }
+    .machine {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 980px;
+      height: 560px;
+      transform: translate(-50%, -50%);
+    }
+    .part {
+      position: absolute;
+      border: 2px solid rgba(0,0,0,.32);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.28);
+    }
+    .shell { background: var(--shell); }
+    .frame { background: var(--frame); }
+    .blue { background: var(--blue); }
+    .belt { background: var(--belt); }
+    .green { background: var(--green); }
+    .yellow { background: var(--yellow); }
+    .cyan { background: var(--cyan); }
+    .red { background: var(--red); }
+    .orange { background: var(--orange); }
+    .purple { background: var(--purple); }
+    .magenta { background: var(--magenta); }
+    .metal { background: var(--metal); }
+    .base { left: 25px; top: 430px; width: 900px; height: 70px; }
+    .rear-panel { left: 310px; top: 80px; width: 500px; height: 310px; opacity: .96; }
+    .top-guard { left: 265px; top: 60px; width: 590px; height: 28px; }
+    .leg { width: 20px; height: 250px; top: 205px; }
+    .leg.a { left: 80px; } .leg.b { left: 230px; } .leg.c { left: 395px; }
+    .leg.d { left: 560px; } .leg.e { left: 725px; } .leg.f { left: 875px; }
+    .rail { height: 18px; left: 60px; width: 850px; }
+    .rail.low { top: 415px; } .rail.high { top: 305px; }
+    .conveyor-bed { left: 120px; top: 320px; width: 610px; height: 58px; }
+    .belt-run {
+      left: 140px;
+      top: 338px;
+      width: 570px;
+      height: 22px;
+      overflow: hidden;
+      background:
+        repeating-linear-gradient(90deg, #101116 0 28px, #2f333a 28px 42px);
+      animation: beltMove 1.8s linear infinite;
+    }
+    @keyframes beltMove {
+      from { background-position-x: 0; }
+      to { background-position-x: 84px; }
+    }
+    .guide { left: 120px; width: 610px; height: 10px; }
+    .guide.top { top: 294px; } .guide.bottom { top: 390px; }
+    .roller {
+      border-radius: 50%;
+      transform-origin: center;
+      animation: spin 1.4s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .roller::before, .reel::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 3px;
+      height: 100%;
+      background: rgba(0,0,0,.42);
+      transform: translateX(-50%);
+    }
+    .belt-pulley { top: 317px; width: 64px; height: 64px; }
+    .belt-pulley.left { left: 104px; }
+    .belt-pulley.right { left: 690px; }
+    .cup {
+      left: 360px;
+      top: 210px;
+      width: 92px;
+      height: 120px;
+      clip-path: polygon(18% 100%, 82% 100%, 70% 0, 30% 0);
+      animation: cupTravel 5.2s ease-in-out infinite;
+    }
+    .cup-lid {
+      left: 351px;
+      top: 198px;
+      width: 110px;
+      height: 24px;
+      border-radius: 50%;
+      animation: cupTravel 5.2s ease-in-out infinite;
+    }
+    .cup-label {
+      left: 371px;
+      top: 258px;
+      width: 72px;
+      height: 28px;
+      animation: cupTravel 5.2s ease-in-out infinite;
+    }
+    @keyframes cupTravel {
+      0%, 12% { transform: translateX(-210px); }
+      45%, 68% { transform: translateX(0); }
+      100% { transform: translateX(250px); }
+    }
+    .press-roller { top: 248px; width: 54px; height: 54px; animation-duration: .85s; }
+    .press-roller.left { left: 325px; }
+    .press-roller.right { left: 450px; }
+    .cylinder-body { left: 278px; top: 165px; width: 130px; height: 38px; }
+    .rod {
+      left: 405px;
+      top: 179px;
+      width: 92px;
+      height: 10px;
+      animation: rodStroke 2.6s ease-in-out infinite;
+    }
+    .pad {
+      left: 490px;
+      top: 160px;
+      width: 38px;
+      height: 48px;
+      animation: padStroke 2.6s ease-in-out infinite;
+    }
+    @keyframes rodStroke {
+      0%, 35%, 100% { width: 55px; }
+      55%, 75% { width: 110px; }
+    }
+    @keyframes padStroke {
+      0%, 35%, 100% { transform: translateX(-35px); }
+      55%, 75% { transform: translateX(20px); }
+    }
+    .head-frame { left: 570px; top: 85px; width: 310px; height: 260px; border: 7px solid var(--frame); background: transparent; }
+    .reel {
+      position: absolute;
+      border-radius: 50%;
+      border: 12px solid var(--cyan);
+      background:
+        radial-gradient(circle, var(--metal) 0 16%, transparent 17%),
+        repeating-radial-gradient(circle, transparent 0 22px, rgba(255,213,41,.92) 22px 28px);
+      animation: spin 2.8s linear infinite;
+    }
+    .unwind { left: 635px; top: 85px; width: 142px; height: 142px; animation-direction: reverse; }
+    .rewind { left: 755px; top: 265px; width: 105px; height: 105px; animation-duration: 1.4s; }
+    .small-roller { width: 38px; height: 38px; }
+    .r1 { left: 610px; top: 245px; } .r2 { left: 690px; top: 225px; }
+    .r3 { left: 750px; top: 175px; } .r4 { left: 780px; top: 235px; }
+    .dancer-arm {
+      left: 604px;
+      top: 205px;
+      width: 95px;
+      height: 10px;
+      transform-origin: 12px 5px;
+      animation: dancer 2.2s ease-in-out infinite;
+    }
+    @keyframes dancer {
+      0%, 100% { transform: rotate(-18deg); }
+      50% { transform: rotate(11deg); }
+    }
+    .dancer-wheel { left: 675px; top: 185px; width: 42px; height: 42px; animation-duration: .95s; }
+    .label-path {
+      position: absolute;
+      left: 535px;
+      top: 251px;
+      width: 250px;
+      height: 5px;
+      background: repeating-linear-gradient(90deg, var(--yellow) 0 22px, #fff1a5 22px 32px);
+      transform: rotate(-8deg);
+      transform-origin: left center;
+      animation: labelFlow .9s linear infinite;
+    }
+    .label-path.backing {
+      left: 555px;
+      top: 290px;
+      width: 260px;
+      transform: rotate(9deg);
+      opacity: .95;
+    }
+    @keyframes labelFlow {
+      from { background-position-x: 0; }
+      to { background-position-x: 64px; }
+    }
+    .peel {
+      left: 510px;
+      top: 252px;
+      width: 90px;
+      height: 62px;
+      clip-path: polygon(0 50%, 100% 0, 100% 100%);
+    }
+    .traction { top: 300px; width: 50px; height: 50px; animation-duration: .7s; }
+    .traction.up { left: 715px; }
+    .traction.down { left: 775px; animation-direction: reverse; }
+    .motor { left: 815px; top: 220px; width: 80px; height: 58px; }
+    .sensor.cup-sensor { left: 230px; top: 240px; width: 46px; height: 28px; }
+    .sensor.label-sensor { left: 585px; top: 280px; width: 42px; height: 26px; }
+    .plc { left: 875px; top: 132px; width: 78px; height: 125px; }
+    .screen { left: 888px; top: 150px; width: 52px; height: 30px; background: #125ee8; }
+    aside {
+      border: 1px solid #cfd6df;
+      background: #ffffff;
+      padding: 16px;
+      overflow: auto;
+    }
+    aside h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+    }
+    .legend {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 8px 10px;
+      align-items: center;
+      font-size: 14px;
+    }
+    .swatch {
+      width: 22px;
+      height: 14px;
+      border: 1px solid rgba(0,0,0,.32);
+    }
+    footer {
+      padding: 10px 22px 16px;
+      color: #59616c;
+      font-size: 13px;
+      background: #ffffff;
+      border-top: 1px solid #d7dde4;
+    }
+    @media (max-width: 900px) {
+      main { grid-template-columns: 1fr; }
+      .stage { min-height: 460px; }
+      .machine { transform: translate(-50%, -50%) scale(.72); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>大作业3号 - 奶茶打包贴牌机构运动演示</h1>
+      <div class="sub">灰色为不透明外壳/机架，彩色零件为关键传动与执行机构。</div>
+    </header>
+    <main>
+      <section class="stage" aria-label="奶茶打包贴牌机构运动演示">
+        <div class="machine">
+          <div class="part shell base"></div>
+          <div class="part shell rear-panel"></div>
+          <div class="part shell top-guard"></div>
+          <div class="part frame leg a"></div><div class="part frame leg b"></div><div class="part frame leg c"></div>
+          <div class="part frame leg d"></div><div class="part frame leg e"></div><div class="part frame leg f"></div>
+          <div class="part frame rail low"></div><div class="part frame rail high"></div>
+          <div class="part blue conveyor-bed"></div>
+          <div class="part belt belt-run"></div>
+          <div class="part cyan roller belt-pulley left"></div>
+          <div class="part cyan roller belt-pulley right"></div>
+          <div class="part blue guide top"></div>
+          <div class="part blue guide bottom"></div>
+          <div class="part magenta roller" style="left:210px;top:278px;width:82px;height:82px;"></div>
+          <div class="part green cup"></div>
+          <div class="part green cup-lid"></div>
+          <div class="part yellow cup-label"></div>
+          <div class="part red roller press-roller left"></div>
+          <div class="part red roller press-roller right"></div>
+          <div class="part red cylinder-body"></div>
+          <div class="part metal rod"></div>
+          <div class="part red pad"></div>
+          <div class="head-frame"></div>
+          <div class="reel unwind"></div>
+          <div class="reel rewind"></div>
+          <div class="part cyan roller small-roller r1"></div>
+          <div class="part cyan roller small-roller r2"></div>
+          <div class="part cyan roller small-roller r3"></div>
+          <div class="part cyan roller small-roller r4"></div>
+          <div class="part magenta dancer-arm"></div>
+          <div class="part cyan roller dancer-wheel"></div>
+          <div class="label-path"></div>
+          <div class="label-path backing"></div>
+          <div class="part purple peel"></div>
+          <div class="part orange roller traction up"></div>
+          <div class="part orange roller traction down"></div>
+          <div class="part orange motor"></div>
+          <div class="part orange sensor cup-sensor"></div>
+          <div class="part orange sensor label-sensor"></div>
+          <div class="part orange plc"></div>
+          <div class="part screen"></div>
+        </div>
+      </section>
+      <aside>
+        <h2>运动关系</h2>
+        <div class="legend">
+          <span class="swatch" style="background:var(--shell)"></span><span>灰色：不透明外壳、底座、防护罩</span>
+          <span class="swatch" style="background:var(--frame)"></span><span>深灰：固定机架与支撑梁</span>
+          <span class="swatch" style="background:var(--blue)"></span><span>蓝色：输送床身、导轨、HMI 屏</span>
+          <span class="swatch" style="background:var(--belt)"></span><span>黑色：输送皮带连续前进</span>
+          <span class="swatch" style="background:var(--green)"></span><span>绿色：奶茶杯随输送带进入贴标位</span>
+          <span class="swatch" style="background:var(--yellow)"></span><span>黄色：标签纸/底纸走带并贴到杯身</span>
+          <span class="swatch" style="background:var(--cyan)"></span><span>青色：放卷盘、收卷盘、导向辊旋转</span>
+          <span class="swatch" style="background:var(--red)"></span><span>红色：压贴气缸和压辊往复执行</span>
+          <span class="swatch" style="background:var(--orange)"></span><span>橙色：伺服牵引、传感器、电控箱</span>
+          <span class="swatch" style="background:var(--purple)"></span><span>紫色：尖角剥离板固定剥标</span>
+          <span class="swatch" style="background:var(--magenta)"></span><span>品红：张紧摆臂、分杯螺杆调节</span>
+        </div>
+      </aside>
+    </main>
+    <footer>演示循环：杯体输送定位 → 标签放卷走带 → 剥离板出标 → 气缸压贴 → 底纸牵引收卷。</footer>
+  </div>
+</body>
+</html>
